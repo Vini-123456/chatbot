@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* AI Chatbot Design System — Modern Dark Theme */
+
+@layer base {
+  :root {
+    --background: 222 18% 8%;
+    --foreground: 210 20% 96%;
+
+    --card: 222 16% 11%;
+    --card-foreground: 210 20% 96%;
+
+    --popover: 222 16% 11%;
+    --popover-foreground: 210 20% 96%;
+
+    --primary: 262 83% 68%;
+    --primary-foreground: 222 47% 11%;
+    --primary-glow: 280 90% 72%;
+
+    --secondary: 222 14% 16%;
+    --secondary-foreground: 210 20% 96%;
+
+    --muted: 222 14% 14%;
+    --muted-foreground: 215 14% 60%;
+
+    --accent: 199 89% 60%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 72% 60%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 222 14% 18%;
+    --input: 222 14% 16%;
+    --ring: 262 83% 68%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 222 20% 6%;
+    --sidebar-foreground: 210 16% 80%;
+    --sidebar-primary: 262 83% 68%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 222 14% 14%;
+    --sidebar-accent-foreground: 210 20% 96%;
+    --sidebar-border: 222 16% 13%;
+    --sidebar-ring: 262 83% 68%;
+
+    --bubble-user: linear-gradient(135deg, hsl(262 83% 68%), hsl(280 90% 72%));
+    --bubble-bot: hsl(222 14% 14%);
+    --gradient-app: radial-gradient(ellipse at top, hsl(262 60% 18% / 0.5), transparent 60%),
+                    radial-gradient(ellipse at bottom right, hsl(199 60% 18% / 0.35), transparent 55%);
+    --shadow-glow: 0 10px 40px -10px hsl(262 83% 68% / 0.45);
+    --shadow-soft: 0 8px 30px -12px hsl(0 0% 0% / 0.6);
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body, #root {
+    @apply h-full;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image: var(--gradient-app);
+    background-attachment: fixed;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground) / 0.4); }
+}
+
+@layer components {
+  .bubble-user {
+    background: var(--bubble-user);
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--shadow-glow);
+  }
+  .bubble-bot {
+    background: var(--bubble-bot);
+    color: hsl(var(--foreground));
+    box-shadow: var(--shadow-soft);
+  }
+
+  .glass {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid hsl(var(--border) / 0.6);
+  }
+
+  /* Markdown */
+  .prose-chat p { margin: 0.25rem 0; }
+  .prose-chat code {
+    background: hsl(var(--background) / 0.6);
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.4rem;
+    font-size: 0.85em;
+  }
+  .prose-chat pre {
+    background: hsl(var(--background) / 0.8);
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    overflow-x: auto;
+    margin: 0.5rem 0;
+  }
+  .prose-chat ul, .prose-chat ol { padding-left: 1.25rem; margin: 0.25rem 0; }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fade-up 0.35s var(--transition-smooth) both;
+  }
+  .animate-pulse-dot {
+    animation: pulse-dot 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-dot {
+  0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
